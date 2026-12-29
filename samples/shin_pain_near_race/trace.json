@@ -1,0 +1,84 @@
+[
+  {
+    "step": "assess",
+    "output": {
+      "what_happened": "The athlete stopped the Tuesday 2027-03-09 intervals session early after 20 minutes due to shin pain, which remains sore to the touch.",
+      "pain_reported": true,
+      "evidence_session_ids": [
+        "h16"
+      ],
+      "athlete_constraints": [
+        "Does not want to lose fitness",
+        "Has a bike at home"
+      ],
+      "replan_goal": "Modify the training plan to reduce running impact and protect the shin while maintaining fitness using indoor cycling leading up to the race on March 21st."
+    },
+    "pain_rule": true
+  },
+  {
+    "step": "plan",
+    "attempt": 1,
+    "edits": [
+      {
+        "session_id": "p1",
+        "action": "change",
+        "new_kind": "cross",
+        "new_minutes": 40,
+        "reason": "Switch to cycling to protect your sore shin."
+      },
+      {
+        "session_id": "p2",
+        "action": "change",
+        "new_kind": "cross",
+        "new_minutes": 40,
+        "reason": "Replace tempo run with cycling."
+      },
+      {
+        "session_id": "p3",
+        "action": "change",
+        "new_kind": "cross",
+        "new_minutes": 35,
+        "reason": "Replace easy run with cycling."
+      },
+      {
+        "session_id": "p4",
+        "action": "change",
+        "new_kind": "cross",
+        "new_minutes": 75,
+        "reason": "Replace long run with cycling."
+      },
+      {
+        "session_id": "p5",
+        "action": "change",
+        "new_kind": "cross",
+        "new_minutes": 35,
+        "reason": "Replace intervals with cycling to avoid high impact."
+      }
+    ],
+    "message": "We have swapped your upcoming runs for indoor cycling to protect your sore shin while maintaining your fitness. Your race on March 21st remains untouched."
+  },
+  {
+    "step": "validate",
+    "attempt": 1,
+    "problems": []
+  },
+  {
+    "step": "review",
+    "attempt": 1,
+    "output": {
+      "approved": true,
+      "problems": []
+    }
+  },
+  {
+    "step": "approve",
+    "plan": "73c493c3049f"
+  },
+  {
+    "step": "publish",
+    "files": [
+      "plan.ics",
+      "plan.html"
+    ]
+  }
+]

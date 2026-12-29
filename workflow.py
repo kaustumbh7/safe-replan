@@ -88,7 +88,9 @@ def propose(s: Scenario, d: Diagnosis, pain: bool, limits: Limits, rejected: lis
         f"Today is {s.today:%A %Y-%m-%d}. Goal: {s.goal}.\nDiagnosis: {d.model_dump_json()}\n"
         f"Pain rule active: {pain}\nCompleted so far:\n{table(s.history)}\nUpcoming plan:\n{table(s.plan)}\n"
         f"Limits checked by code: {limits.model_dump_json()}{retry}\n"
-        "Return the full set of edits against the upcoming plan above, not against an earlier attempt.",
+        "Every session in the upcoming plan must also pass the limits, so an untouched plan can fail. If an "
+        "attempt was rejected, fix every listed problem. Return the full set of edits against the upcoming "
+        "plan above, not against an earlier attempt.",
         Proposal,
         system="You adjust endurance plans. Make the fewest edits that are safe. Never cram missed work "
         "back in. Leave the race alone. If you decline something the athlete asked for, say so in the message.",
