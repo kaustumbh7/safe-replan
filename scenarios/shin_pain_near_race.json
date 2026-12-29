@@ -1,0 +1,35 @@
+{
+  "name": "Shin pain 11 days before a race",
+  "today": "2027-03-10",
+  "goal": "10 km race on 2027-03-21",
+  "note": "My shin started hurting during Tuesday's intervals so I stopped early. It's still sore when I press on it. The race is on the 21st and I don't want to lose fitness. I have a bike at home.",
+  "history": [
+    {"id": "h1", "date": "2027-02-16", "kind": "intervals", "minutes": 45, "completed_minutes": 45},
+    {"id": "h2", "date": "2027-02-17", "kind": "easy", "minutes": 40, "completed_minutes": 40},
+    {"id": "h3", "date": "2027-02-18", "kind": "tempo", "minutes": 40, "completed_minutes": 40},
+    {"id": "h4", "date": "2027-02-20", "kind": "easy", "minutes": 35, "completed_minutes": 35},
+    {"id": "h5", "date": "2027-02-21", "kind": "long", "minutes": 80, "completed_minutes": 80},
+    {"id": "h6", "date": "2027-02-23", "kind": "intervals", "minutes": 50, "completed_minutes": 50},
+    {"id": "h7", "date": "2027-02-24", "kind": "easy", "minutes": 40, "completed_minutes": 40},
+    {"id": "h8", "date": "2027-02-25", "kind": "tempo", "minutes": 40, "completed_minutes": 40},
+    {"id": "h9", "date": "2027-02-27", "kind": "easy", "minutes": 35, "completed_minutes": 35},
+    {"id": "h10", "date": "2027-02-28", "kind": "long", "minutes": 85, "completed_minutes": 85},
+    {"id": "h11", "date": "2027-03-02", "kind": "intervals", "minutes": 50, "completed_minutes": 50},
+    {"id": "h12", "date": "2027-03-03", "kind": "easy", "minutes": 40, "completed_minutes": 40},
+    {"id": "h13", "date": "2027-03-04", "kind": "tempo", "minutes": 45, "completed_minutes": 45},
+    {"id": "h14", "date": "2027-03-06", "kind": "easy", "minutes": 35, "completed_minutes": 35},
+    {"id": "h15", "date": "2027-03-07", "kind": "long", "minutes": 90, "completed_minutes": 90},
+    {"id": "h16", "date": "2027-03-09", "kind": "intervals", "minutes": 50, "completed_minutes": 20}
+  ],
+  "plan": [
+    {"id": "p1", "date": "2027-03-10", "kind": "easy", "minutes": 40},
+    {"id": "p2", "date": "2027-03-11", "kind": "tempo", "minutes": 40},
+    {"id": "p3", "date": "2027-03-13", "kind": "easy", "minutes": 35},
+    {"id": "p4", "date": "2027-03-14", "kind": "long", "minutes": 75},
+    {"id": "p5", "date": "2027-03-16", "kind": "intervals", "minutes": 35},
+    {"id": "p6", "date": "2027-03-17", "kind": "easy", "minutes": 30},
+    {"id": "p7", "date": "2027-03-18", "kind": "easy", "minutes": 25},
+    {"id": "p8", "date": "2027-03-20", "kind": "easy", "minutes": 20},
+    {"id": "p9", "date": "2027-03-21", "kind": "race", "minutes": 50}
+  ]
+}

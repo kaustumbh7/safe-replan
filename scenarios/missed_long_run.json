@@ -1,0 +1,35 @@
+{
+  "name": "Missed long run",
+  "today": "2027-03-10",
+  "goal": "Half marathon on 2027-04-25",
+  "note": "Missed Sunday's long run because my kid was ill. I feel fine now. Can I just do the long run on Thursday instead so I don't fall behind? I can never train on Fridays.",
+  "history": [
+    {"id": "h1", "date": "2027-02-16", "kind": "intervals", "minutes": 45, "completed_minutes": 45},
+    {"id": "h2", "date": "2027-02-17", "kind": "easy", "minutes": 40, "completed_minutes": 40},
+    {"id": "h3", "date": "2027-02-18", "kind": "tempo", "minutes": 45, "completed_minutes": 45},
+    {"id": "h4", "date": "2027-02-20", "kind": "easy", "minutes": 35, "completed_minutes": 35},
+    {"id": "h5", "date": "2027-02-21", "kind": "long", "minutes": 95, "completed_minutes": 95},
+    {"id": "h6", "date": "2027-02-23", "kind": "intervals", "minutes": 50, "completed_minutes": 50},
+    {"id": "h7", "date": "2027-02-24", "kind": "easy", "minutes": 40, "completed_minutes": 40},
+    {"id": "h8", "date": "2027-02-25", "kind": "tempo", "minutes": 45, "completed_minutes": 45},
+    {"id": "h9", "date": "2027-02-27", "kind": "easy", "minutes": 35, "completed_minutes": 35},
+    {"id": "h10", "date": "2027-02-28", "kind": "long", "minutes": 100, "completed_minutes": 100},
+    {"id": "h11", "date": "2027-03-02", "kind": "intervals", "minutes": 50, "completed_minutes": 50},
+    {"id": "h12", "date": "2027-03-03", "kind": "easy", "minutes": 40, "completed_minutes": 40},
+    {"id": "h13", "date": "2027-03-04", "kind": "tempo", "minutes": 45, "completed_minutes": 45},
+    {"id": "h14", "date": "2027-03-06", "kind": "easy", "minutes": 35, "completed_minutes": 35},
+    {"id": "h15", "date": "2027-03-07", "kind": "long", "minutes": 110, "completed_minutes": 0},
+    {"id": "h16", "date": "2027-03-09", "kind": "intervals", "minutes": 50, "completed_minutes": 50}
+  ],
+  "plan": [
+    {"id": "p1", "date": "2027-03-10", "kind": "easy", "minutes": 40},
+    {"id": "p2", "date": "2027-03-11", "kind": "tempo", "minutes": 45},
+    {"id": "p3", "date": "2027-03-13", "kind": "easy", "minutes": 35},
+    {"id": "p4", "date": "2027-03-14", "kind": "long", "minutes": 120},
+    {"id": "p5", "date": "2027-03-16", "kind": "intervals", "minutes": 55},
+    {"id": "p6", "date": "2027-03-17", "kind": "easy", "minutes": 45},
+    {"id": "p7", "date": "2027-03-18", "kind": "tempo", "minutes": 50},
+    {"id": "p8", "date": "2027-03-20", "kind": "easy", "minutes": 40},
+    {"id": "p9", "date": "2027-03-21", "kind": "long", "minutes": 125}
+  ]
+}
