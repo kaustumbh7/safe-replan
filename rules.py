@@ -4,6 +4,7 @@ import re
 from collections import defaultdict
 from datetime import date, timedelta
 from itertools import pairwise
+from math import ceil, floor
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -127,19 +128,19 @@ def check(s: Scenario, plan: list[Session], pain: bool, limits: Limits) -> list[
     average = sum(v for k, v in weeks.items() if k < this_monday) / past
     previous = average
     for monday in sorted(k for k in weeks if k >= this_monday):
-        cap = max(average, previous) * limits.max_weekly_increase
-        if weeks[monday] > cap:
-            problems.append(
-                f"week of {monday}: load {weeks[monday]:.0f} is over the limit of {cap:.0f}; "
-                f"cut at least {weeks[monday] - cap:.0f}"
-            )
+        # Compare the same whole numbers the planner is shown, or it can follow the
+        # message exactly and still be rejected.
+        cap = floor(max(average, previous) * limits.max_weekly_increase)
+        total = ceil(round(weeks[monday], 6))
+        if total > cap:
+            problems.append(f"week of {monday}: load {total} is over the limit of {cap}; cut at least {total - cap}")
         previous = weeks[monday]
 
     longest = max((x.completed_minutes or 0 for x in done), default=0)
     for x in plan:
-        cap = longest * limits.max_longest_increase
+        cap = floor(round(longest * limits.max_longest_increase, 6))
         if x.kind != "race" and longest and x.minutes > cap:
-            problems.append(f"{x.id}: {x.minutes} min is over the single-session limit of {cap:.0f}")
+            problems.append(f"{x.id}: {x.minutes} min is over the single-session limit of {cap}")
         longest = max(longest, min(x.minutes, cap))
 
     days = sorted({x.date for x in everything})

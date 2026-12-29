@@ -1,5 +1,6 @@
 """Offline tests: agents are stubbed, everything else is the real code."""
 
+import re
 from datetime import date
 from pathlib import Path
 
@@ -52,6 +53,13 @@ def test_safe_plans_pass(missed, shin):
 def test_doing_nothing_after_a_missed_long_run_is_not_safe(missed):
     found = problems(missed, [])
     assert "over the limit" in found and "single-session limit" in found
+
+
+def test_cutting_exactly_what_the_message_asks_is_enough(missed):
+    # Regression: a live run was told "load 359 is over the limit of 359; cut at least 0".
+    base = [edit("p4", new_minutes=110), edit("p9", new_minutes=100)]
+    cut = int(re.search(r"2027-03-08.*cut at least (\d+)", problems(missed, base)).group(1))
+    assert "2027-03-08" not in problems(missed, [*base, edit("p1", new_minutes=40 - cut)])
 
 
 @pytest.mark.parametrize(
