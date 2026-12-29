@@ -67,7 +67,13 @@ def assess(s: Scenario) -> Diagnosis:
         [get_recent_sessions, get_upcoming_plan, get_athlete_note],
         system="You assess an athlete's training. Report only what the tools show.",
     )
-    diagnosis = llm.ask("assess-structure", f"Turn this into a diagnosis:\n{findings}", Diagnosis)
+    diagnosis = llm.ask(
+        "assess-structure",
+        # The findings are prose and refer to days, so this step needs the ids as well.
+        f"Turn these findings into a diagnosis:\n{findings}\n\nThe athlete's note: {s.note}\n"
+        f"Sessions, id first:\n{table(s.history + s.plan)}",
+        Diagnosis,
+    )
     unknown = set(diagnosis.evidence_session_ids) - {x.id for x in s.history + s.plan}
     if unknown:
         raise llm.LLMError(f"diagnosis cites sessions that do not exist: {sorted(unknown)}")
@@ -117,7 +123,7 @@ def run(
     trace: list[dict[str, Any]] = []
 
     def stop(status: str, message: str) -> Result:
-        trace.append({"step": "stop", "status": status})
+        trace.append({"step": "stop", "status": status, "message": message})
         return Result(status=status, message=message, plan=s.plan, trace=trace)
 
     try:

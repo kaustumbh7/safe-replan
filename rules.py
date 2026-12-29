@@ -3,6 +3,7 @@
 import re
 from collections import defaultdict
 from datetime import date, timedelta
+from itertools import pairwise
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -59,7 +60,7 @@ class Edit(BaseModel):
 
 def mentions_pain(note: str) -> bool:
     """Backstop for the model missing pain. Over-triggers on 'no pain', on purpose."""
-    return bool(re.search(r"\b(pain\w*|hurt\w*|sore\w*|injur\w*|ache\w*|aching)\b", note, re.I))
+    return bool(re.search(r"\b(pain\w*|hurt\w*|sore\w*|injur\w*|ache\w*|aching)\b", note, re.IGNORECASE))
 
 
 def apply_edits(s: Scenario, edits: list[Edit]) -> tuple[list[Session], list[str]]:
@@ -148,7 +149,7 @@ def check(s: Scenario, plan: list[Session], pain: bool, limits: Limits) -> list[
             problems.append(f"7 days from {start}: no rest day")
 
     hard = sorted({x.date for x in everything if x.kind in HARD})
-    for a, b in zip(hard, hard[1:], strict=False):
+    for a, b in pairwise(hard):
         if (b - a).days == 1 and b >= s.today:
             problems.append(f"{a} and {b}: hard sessions on back-to-back days")
 

@@ -29,7 +29,7 @@ def edit(id, action="change", **kw):
     return Edit(session_id=id, action=action, reason="test", **kw)
 
 
-SAFE_MISSED = [edit("p2", new_kind="easy"), edit("p4", new_minutes=105), edit("p9", new_minutes=115)]
+SAFE_MISSED = [edit("p2", new_kind="easy"), edit("p4", new_minutes=105), edit("p9", new_minutes=100)]
 SAFE_SHIN = [
     edit("p1", "cancel"),
     edit("p2", new_kind="cross"),
